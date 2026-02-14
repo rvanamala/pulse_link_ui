@@ -1,0 +1,42 @@
+Following is the routing configuration of an express/Node JS REST API application.
+Routes in index.js
+    app.use('/api/auth', authRoutes);
+    app.use('/api/subscribers', subscribersRoutes);
+    app.use('/api/users', usersRoutes);
+    app.use('/api/devices', devicesRoutes);
+    app.use('/api/assignments', userDeviceAssignmentsRoutes);
+
+each line below is a route and prefixed with the name of the file it belongs to.
+    auth.js:router.post('/register', authController.register);
+    auth.js:router.post('/login', authController.login);
+
+    devices.js:router.get('/', auth, controller.list);
+    devices.js:router.get('/id/:id', auth, controller.getById);
+    devices.js:router.get('/mac/:mac', auth, controller.getByMac);
+    devices.js:router.post('/', auth, controller.create);
+    devices.js:router.put('/:id', auth, controller.update);
+    devices.js:router.delete('/:id', auth, controller.delete);
+
+    subscribers.js:router.get('/', auth, controller.list);
+    subscribers.js:router.get('/phone/:phone', auth, controller.getByPhone);
+    subscribers.js:router.get('/:id', auth, controller.getById);
+    subscribers.js:router.post('/', auth, controller.create);
+    subscribers.js:router.put('/:id', auth, controller.update);
+    subscribers.js:router.delete('/:id', auth, controller.delete);
+
+    userDeviceAssignments.js:router.get('/', auth, controller.list);
+    userDeviceAssignments.js:router.get('/user/:userId', auth, controller.getByUser);
+    userDeviceAssignments.js:router.get('/device/:deviceId', auth, controller.getByDevice);
+    userDeviceAssignments.js:router.get('/exists/:userId/:deviceId', auth, controller.exists);
+    userDeviceAssignments.js:router.post('/', auth, controller.create);
+    userDeviceAssignments.js:router.delete('/:userId/:deviceId', auth, controller.delete);
+
+    users.js:router.get('/', auth, controller.list);
+    users.js:router.get('/id/:id', auth, controller.getById);
+    users.js:router.get('/username/:username', auth, controller.getByUsername);
+    users.js:router.get('/email/:email', auth, controller.getByEmail);
+    users.js:router.post('/', auth, controller.create);
+    users.js:router.put('/:id', auth, controller.update);
+    users.js:router.delete('/:id', auth, controller.delete);
+
+For the above REST API setup build a professional Front-end application using React, while following the best UI/UX principles.
